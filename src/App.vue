@@ -33,17 +33,24 @@ function formatDate(timestamp: number) {
   const dd = String(day).padStart(2, "0");
   return `${year}-${mm}-${dd}`;
 }
-function addFood() {
+async function addFood() {
   if (food.value.trim() === "") {
     return;
   }
-  foods.value.push({
+  const data = {
     id: Date.now(),
     date: formatDate(Date.now()),
     name: food.value.trim(),
     meal: meal.value,
-  });
+  };
   food.value = "";
+  const res = await fetch(`http://localhost:3000/foods`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const addFoodData = await res.json();
+  foods.value.push(addFoodData);
 }
 
 function removeFood(id: number) {
