@@ -41,13 +41,17 @@ async function addFood() {
     meal: meal.value,
   };
   food.value = "";
-  const res = await fetch(`http://localhost:3000/foods`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  const addFoodData = await res.json();
-  foods.value.push(addFoodData);
+  try {
+    const res = await fetch(`http://localhost:3000/foods`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const addFoodData = await res.json();
+    foods.value.push(addFoodData);
+  } catch {
+    foods.value.push({ ...data, id: Date.now() });
+  }
 }
 
 function removeFood(id: number) {
