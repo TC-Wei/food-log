@@ -46,8 +46,13 @@ function addFood() {
   food.value = "";
 }
 
-function removeFood(index: number) {
+function removeFood(id: number) {
+  console.log(id);
+  const index = foods.value.findIndex((item) => item.id === id);
   foods.value.splice(index, 1);
+  fetch(`http://localhost:3000/foods/${id}`, {
+    method: "DELETE",
+  });
 }
 watch(
   foods,
@@ -86,7 +91,7 @@ function clearAll() {
         v-for="(item, i) in foods"
         :key="item.id"
         :item="item"
-        @remove="removeFood(i)"
+        @remove="removeFood(item.id)"
       />
     </ul>
   </div>
