@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed } from "vue";
+import { ref, watch, computed, onMounted } from "vue";
 import type { Meal, FoodItem } from "./types";
 import FoodRow from "./components/FoodRow.vue";
 import ClearButton from "./components/ClearButton.vue";
@@ -15,6 +15,12 @@ const foods = ref<FoodItem[]>(
       }))
     : [],
 );
+onMounted(async () => {
+  const res = await fetch("http://localhost:3000/foods");
+  console.log(res);
+  const foodsData = await res.json();
+  console.log(foodsData);
+});
 const count = computed(() => foods.value.length);
 
 function formatDate(timestamp: number) {
