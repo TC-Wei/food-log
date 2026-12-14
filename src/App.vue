@@ -17,9 +17,7 @@ const foods = ref<FoodItem[]>(
 );
 onMounted(async () => {
   const res = await fetch("http://localhost:3000/foods");
-  console.log(res);
   const foodsData = await res.json();
-  console.log(foodsData);
   foods.value = foodsData;
 });
 const count = computed(() => foods.value.length);
@@ -53,7 +51,6 @@ async function addFood() {
 }
 
 function removeFood(id: number) {
-  console.log(id);
   const index = foods.value.findIndex((item) => item.id === id);
   foods.value.splice(index, 1);
   fetch(`http://localhost:3000/foods/${id}`, {
