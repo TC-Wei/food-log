@@ -20,6 +20,7 @@ onMounted(async () => {
   console.log(res);
   const foodsData = await res.json();
   console.log(foodsData);
+  foods.value = foodsData;
 });
 const count = computed(() => foods.value.length);
 
