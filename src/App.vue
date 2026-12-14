@@ -38,7 +38,6 @@ async function addFood() {
     return;
   }
   const data = {
-    id: Date.now(),
     date: formatDate(Date.now()),
     name: food.value.trim(),
     meal: meal.value,
@@ -95,7 +94,7 @@ function clearAll() {
     <ClearButton :count="count" @clear-all="clearAll" />
     <ul>
       <FoodRow
-        v-for="(item, i) in foods"
+        v-for="item in foods"
         :key="item.id"
         :item="item"
         @remove="removeFood(item.id)"
