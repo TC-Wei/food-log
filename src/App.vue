@@ -65,14 +65,14 @@ async function addFood() {
 }
 
 async function removeFood(id: number) {
+  const index = foods.value.findIndex((item) => item.id === id);
+  foods.value.splice(index, 1);
   try {
     await fetch(`http://localhost:3000/foods/${id}`, {
       method: "DELETE",
     });
-    const index = foods.value.findIndex((item) => item.id === id);
-    foods.value.splice(index, 1);
   } catch {
-    console.log("刪除失敗");
+    console.log("通知後端");
   }
 }
 watch(
