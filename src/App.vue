@@ -16,9 +16,13 @@ const foods = ref<FoodItem[]>(
     : [],
 );
 onMounted(async () => {
-  const res = await fetch("http://localhost:3000/foods");
-  const foodsData = await res.json();
-  foods.value = foodsData;
+  try {
+    const res = await fetch("http://localhost:3000/foods");
+    const foodsData = await res.json();
+    foods.value = foodsData;
+  } catch {
+    console.log("目前使用瀏覽器儲存資料");
+  }
 });
 const count = computed(() => foods.value.length);
 
@@ -32,15 +36,19 @@ function formatDate(timestamp: number) {
   return `${year}-${mm}-${dd}`;
 }
 async function addFood() {
+  //新增。空值不執行
   if (food.value.trim() === "") {
     return;
   }
+  //資料規格
   const data = {
     date: formatDate(Date.now()),
     name: food.value.trim(),
     meal: meal.value,
   };
+  //清空輸入欄
   food.value = "";
+  //執行，資料送到後端的暫存
   try {
     const res = await fetch(`http://localhost:3000/foods`, {
       method: "POST",
@@ -48,18 +56,24 @@ async function addFood() {
       body: JSON.stringify(data),
     });
     const addFoodData = await res.json();
+    //後端回傳的那筆放進列表
     foods.value.push(addFoodData);
   } catch {
+    //存到前端，try失敗才會執行
     foods.value.push({ ...data, id: Date.now() });
   }
 }
 
-function removeFood(id: number) {
-  const index = foods.value.findIndex((item) => item.id === id);
-  foods.value.splice(index, 1);
-  fetch(`http://localhost:3000/foods/${id}`, {
-    method: "DELETE",
-  });
+async function removeFood(id: number) {
+  try {
+    await fetch(`http://localhost:3000/foods/${id}`, {
+      method: "DELETE",
+    });
+    const index = foods.value.findIndex((item) => item.id === id);
+    foods.value.splice(index, 1);
+  } catch {
+    console.log("刪除失敗");
+  }
 }
 watch(
   foods,
