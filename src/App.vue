@@ -72,9 +72,10 @@ async function removeFood(id: number) {
       method: "DELETE",
     });
   } catch {
-    console.log("通知後端");
+    console.log("通知後端失敗");
   }
 }
+
 watch(
   foods,
   () => {
@@ -82,9 +83,17 @@ watch(
   },
   { deep: true },
 );
-function clearAll() {
+async function clearAll() {
   if (confirm("確定刪除全部嗎") === true) {
     foods.value = [];
+
+    try {
+      await fetch(`http://localhost:3000/foods`, {
+        method: "DELETE",
+      });
+    } catch {
+      console.log("通知後端失敗");
+    }
   }
 }
 </script>
