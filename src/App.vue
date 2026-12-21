@@ -18,6 +18,10 @@ const foods = ref<FoodItem[]>(
 onMounted(async () => {
   try {
     const res = await fetch("http://localhost:3000/foods");
+    if (!res.ok) {
+      alert("讀取資料失敗");
+      return;
+    }
     const foodsData = await res.json();
     foods.value = foodsData;
   } catch {
@@ -55,6 +59,10 @@ async function addFood() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
+    if (!res.ok) {
+      alert("新增失敗，請再試一次");
+      return;
+    }
     const addFoodData = await res.json();
     //後端回傳的那筆放進列表
     foods.value.push(addFoodData);
