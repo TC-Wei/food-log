@@ -37,6 +37,12 @@ https://food-log-ten-delta.vercel.app/
 
 Vue 3（Composition API）、TypeScript、Tailwind CSS、Vite
 
+## 開發紀錄
+
+### 新增後刪不掉，一直回 404
+
+看了 console.log 才發現前端自己產生 id ，跟後端的不一樣。後來改成用後端回傳的那筆，刪除就正常了。
+
 ## 說明
 
 練習用作品，重點在 Vue 的資料綁定、元件溝通，以及前端串接自己寫的 REST API。
