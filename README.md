@@ -1,5 +1,49 @@
-# Vue 3 + TypeScript + Vite
+# food-log 食物紀錄
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+記錄每天吃了什麼，給常常想不起自己吃過什麼的人使用。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Demo
+
+https://food-log-ten-delta.vercel.app/
+
+線上版只有前端，資料存在瀏覽器（localStorage）；在本機搭配 [food-log-api](https://github.com/TC-Wei/food-log-api) 執行時，資料會存進後端的 SQLite 資料庫。
+
+## 功能
+
+### 新增與刪除
+
+- 選擇餐別（早餐、午餐、點心、晚餐、宵夜）並輸入食物，日期自動帶入當天
+- 空白內容不會新增
+- 每筆可單獨刪除，也可一次刪除全部（會先跳出確認視窗）
+- 顯示目前總筆數
+
+### 串接後端 API
+
+- 開啟頁面時用 fetch 向後端取得資料（GET）
+- 新增、刪除會呼叫後端的 POST、DELETE，新增後使用後端回傳的 id，前後端 id 一致才刪得到
+- 後端回傳錯誤（400、500）時跳出提示，不把錯誤訊息當成資料放進列表
+
+### 後端沒開時也能使用
+
+- 連不上後端時改存 localStorage，畫面照常新增、刪除
+- 刪除採「先更新畫面、再通知後端」，後端沒開也不影響操作
+
+### 元件拆分
+
+- 每一筆拆成 FoodRow 元件，「刪除全部」按鈕拆成 ClearButton 元件
+- 用 props 傳資料、emit 通知父層執行刪除
+
+## 技術棧
+
+Vue 3（Composition API）、TypeScript、Tailwind CSS、Vite
+
+## 說明
+
+練習用作品，重點在 Vue 的資料綁定、元件溝通，以及前端串接自己寫的 REST API。
+
+## 未實作
+
+- 後端尚未部署，線上版無法連到資料庫
+- 後端沒開時的新增、刪除只存在瀏覽器，不會同步回資料庫
+- 編輯已新增的資料
+- 依餐別分組、依日期篩選
