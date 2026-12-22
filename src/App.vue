@@ -76,9 +76,13 @@ async function removeFood(id: number) {
   const index = foods.value.findIndex((item) => item.id === id);
   foods.value.splice(index, 1);
   try {
-    await fetch(`http://localhost:3000/foods/${id}`, {
+    const res = await fetch(`http://localhost:3000/foods/${id}`, {
       method: "DELETE",
     });
+    if (!res.ok) {
+      alert("刪除失敗，請再試一次");
+      return;
+    }
   } catch {
     console.log("通知後端失敗");
   }
